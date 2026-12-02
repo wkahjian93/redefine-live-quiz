@@ -1,12 +1,9 @@
 /*
- * Firebase settings. Leave empty to run in DEMO mode (one browser, no internet).
- * Paste the values from Firebase console > Project settings > Your apps > Web app > "SDK setup and configuration" (Config).
- * databaseURL looks like: https://YOUR-PROJECT-default-rtdb.asia-southeast1.firebasedatabase.app
+ * Firebase settings. Empty databaseURL = DEMO mode (one browser, no internet).
+ * The quiz uses only the Realtime Database with no logins, so the database address is enough.
+ * Firebase project: "REDEFINE Live Quiz" (redefine-live-quiz), database in Singapore (asia-southeast1).
  */
 window.QUIZ_FIREBASE = {
-  apiKey: "",
-  authDomain: "",
-  databaseURL: "",
-  projectId: "",
-  appId: ""
+  databaseURL: "https://redefine-live-quiz-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "redefine-live-quiz"
 };

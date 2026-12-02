@@ -25,7 +25,7 @@
     var q = new URLSearchParams(location.search);
     if (q.get('demo') === '1') return true;
     var cfg = root.QUIZ_FIREBASE || {};
-    return !(cfg.databaseURL && cfg.apiKey);
+    return !cfg.databaseURL; // Realtime Database without logins only needs its URL
   }
 
   function loadScript(src) {
