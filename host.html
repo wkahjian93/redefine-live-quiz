@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>REDEFINE Live Quiz - Host</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="host">
+  <div class="bar">
+    <span class="brand">REDEFINE <b>LIVE QUIZ</b></span>
+    <span id="modeBadge" class="badge">...</span>
+    <span id="connBadge" class="badge hidden"></span>
+    <span class="spacer"></span>
+    <span id="barPin" class="pinsmall hidden"></span>
+    <span id="barCount" class="muted hidden"></span>
+    <button id="csvBtn" class="btn ghost small hidden" type="button">Download CSV</button>
+  </div>
+  <main id="stage" class="stage"></main>
+
+  <script src="config.js"></script>
+  <script src="core.js"></script>
+  <script src="qr.js"></script>
+  <script src="questions.js"></script>
+  <script src="backend.js"></script>
+  <script src="host.js"></script>
+</body>
+</html>

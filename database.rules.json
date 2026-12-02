@@ -1,0 +1,75 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "games": {
+      "$pin": {
+        ".read": true,
+        ".write": "!newData.exists() && data.child('meta/createdAt').val() < now - 21600000",
+        ".validate": "$pin.matches(/^[1-9][0-9]{5}$/)",
+
+        "meta": {
+          ".write": "!data.exists()",
+          ".validate": "newData.hasChildren(['createdAt', 'qCount'])",
+          "createdAt": { ".validate": "newData.val() === now" },
+          "qCount": { ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 50" },
+          "shuffle": { ".validate": "newData.isBoolean()" },
+          "title": { ".validate": "newData.isString() && newData.val().length <= 80" },
+          "$other": { ".validate": false }
+        },
+
+        "state": {
+          ".write": "root.child('games/' + $pin + '/meta').exists()",
+          ".validate": "newData.hasChildren(['phase', 'q'])",
+          "phase": { ".validate": "newData.isString() && newData.val().matches(/^(lobby|question|reveal|leaderboard|podium|tables)$/)" },
+          "q": { ".validate": "newData.isNumber() && newData.val() >= -1 && newData.val() < 50" },
+          "qid": { ".validate": "newData.isString() && newData.val().length <= 3" },
+          "startAt": { ".validate": "newData.isNumber()" },
+          "limit": { ".validate": "newData.isNumber() && newData.val() >= 5 && newData.val() <= 120" },
+          "order": { ".validate": "newData.isString() && newData.val().matches(/^[0-3]{4}$/)" },
+          "total": { ".validate": "newData.isNumber()" },
+          "$other": { ".validate": false }
+        },
+
+        "players": {
+          "$pid": {
+            ".write": "!data.exists() && newData.exists() && root.child('games/' + $pin + '/meta').exists()",
+            ".validate": "$pid.matches(/^p[a-z0-9]{8,20}$/) && newData.hasChildren(['name', 'table', 'joinedAt'])",
+            "name": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 24" },
+            "table": { ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 6" },
+            "joinedAt": { ".validate": "newData.val() === now" },
+            "$other": { ".validate": false }
+          }
+        },
+
+        "answers": {
+          "$q": {
+            "$pid": {
+              ".write": "!data.exists() && newData.exists() && root.child('games/' + $pin + '/players/' + $pid).exists() && root.child('games/' + $pin + '/state/phase').val() === 'question' && root.child('games/' + $pin + '/state/qid').val() === $q && now <= root.child('games/' + $pin + '/state/startAt').val() + root.child('games/' + $pin + '/state/limit').val() * 1000 + 1500",
+              ".validate": "newData.hasChildren(['c', 't'])",
+              "c": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 3" },
+              "t": { ".validate": "newData.val() === now" },
+              "$other": { ".validate": false }
+            }
+          }
+        },
+
+        "results": {
+          "$q": {
+            ".write": "root.child('games/' + $pin + '/meta').exists()",
+            ".validate": "newData.hasChildren(['correct', 'dist'])"
+          }
+        },
+
+        "scores": {
+          "$pid": {
+            ".write": "root.child('games/' + $pin + '/meta').exists()",
+            ".validate": "newData.hasChildren(['q', 'total', 'rank'])"
+          }
+        },
+
+        "$other": { ".validate": false }
+      }
+    }
+  }
+}
